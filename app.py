@@ -106,6 +106,10 @@ st.markdown("""
 </style>
 """, unsafe_allow_html=True)
 
+NAMA_PENYUSUN = "Muhammad Ar Raafi Imaduddin"
+NIM_PENYUSUN = "241011401009"
+KELAS = "05TPLE013"
+
 @st.cache_data
 def load_data():
     return pd.read_csv("train.csv")
