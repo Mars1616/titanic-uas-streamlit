@@ -106,10 +106,7 @@ st.markdown("""
 </style>
 """, unsafe_allow_html=True)
 
-NAMA_PENYUSUN = "Muhammad Ar Raafi Imaduddin"
-NAMA_PENYUSUN = "Alzira Putra Pratama"
-NIM_PENYUSUN = "241011401009"
-NIM_PENYUSUN = "241011401029"
+PENYUSUN = "Kelompok 8"
 KELAS = "05TPLE013"
 
 @st.cache_data
@@ -188,6 +185,7 @@ Kelas 05TPLE013<br><br>
 <strong>Disusun oleh:</strong><br>
 Muhammad Ar Raafi Imaduddin<br>
 (241011401009)
+
 Alzira Putra Pratama
 (241011401029)
 </div>
