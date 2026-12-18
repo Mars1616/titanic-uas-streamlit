@@ -106,9 +106,6 @@ st.markdown("""
 </style>
 """, unsafe_allow_html=True)
 
-PENYUSUN = "Kelompok 8"
-KELAS = "05TPLE013"
-
 @st.cache_data
 def load_data():
     return pd.read_csv("train.csv")
