@@ -1,10 +1,10 @@
 import streamlit as st
 import pandas as pd
 import numpy as np
-import pickle
 import matplotlib.pyplot as plt
 import seaborn as sns
 from sklearn.model_selection import train_test_split
+from sklearn.ensemble import RandomForestClassifier
 from sklearn.metrics import accuracy_score, precision_score, recall_score, f1_score, confusion_matrix, classification_report
 
 st.set_page_config(page_title="Prediksi Keselamatan Titanic", page_icon="🚢", layout="wide")
@@ -14,13 +14,28 @@ def load_data():
     df = pd.read_csv('train.csv')
     return df
 
+def preprocess_data(data):
+    d = data[['Pclass', 'Sex', 'Age', 'SibSp', 'Parch', 'Fare', 'Embarked', 'Survived']].copy()
+    d['Age'] = d['Age'].fillna(d['Age'].median())
+    d['Embarked'] = d['Embarked'].fillna(d['Embarked'].mode()[0])
+    d['Fare'] = d['Fare'].fillna(d['Fare'].median())
+    d['Sex'] = d['Sex'].map({'male': 0, 'female': 1})
+    d['Embarked'] = d['Embarked'].map({'S': 0, 'C': 1, 'Q': 2})
+    return d
+
 @st.cache_resource
-def load_model():
-    with open('model_titanic.pkl', 'rb') as f:
-        return pickle.load(f)
+def load_model(data):
+    df_clean = preprocess_data(data)
+    features = ['Pclass', 'Sex', 'Age', 'SibSp', 'Parch', 'Fare', 'Embarked']
+    X = df_clean[features]
+    y = df_clean['Survived']
+    X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, random_state=42)
+    m = RandomForestClassifier(n_estimators=100, random_state=42)
+    m.fit(X_train, y_train)
+    return m
 
 df = load_data()
-model = load_model()
+model = load_model(df)
 
 def preprocess_data(data):
     d = data[['Pclass', 'Sex', 'Age', 'SibSp', 'Parch', 'Fare', 'Embarked', 'Survived']].copy()
