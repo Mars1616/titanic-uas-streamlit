@@ -107,7 +107,7 @@ st.markdown("""
 """, unsafe_allow_html=True)
 
 NAMA_PENYUSUN = "Muhammad Ar Raafi Imaduddin"
-NIM_PENYUSUN = "24101140xxxx"
+NIM_PENYUSUN = "241011401009"
 KELAS = "05TPLE013"
 
 @st.cache_data
